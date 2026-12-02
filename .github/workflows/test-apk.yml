@@ -25,10 +25,10 @@ jobs:
           POSTHOG_HOST=https://us.i.posthog.com
           EOT
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build modern debug APK
-        run: ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:assembleModernDebug
+      - name: Build legacy debug APK
+        run: ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:assembleLegacyDebug
       - uses: actions/upload-artifact@v4
         with:
           name: gamenative-${{ github.ref_name == '' && 'test' || github.sha }}
-          path: app/build/outputs/apk/modern/debug/*.apk
+          path: app/build/outputs/apk/legacy/debug/*.apk
           retention-days: 14
